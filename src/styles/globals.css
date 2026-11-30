@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink-soft font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(255, 206, 227, 0.30) 0%, transparent 40%),
+      radial-gradient(circle at 92% 14%, rgba(255, 153, 206, 0.18) 0%, transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(255, 251, 222, 0.35) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-blossom-200 text-blossom-800;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-white/60 bg-white/70 shadow-card backdrop-blur-md;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-gradient {
+    @apply bg-blossom-gradient bg-clip-text text-transparent;
+  }
+}
+
+/* Hormati preferensi pengguna untuk mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar lembut bertema pink */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fff5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffa6c9;
+  border-radius: 9999px;
+  border: 2px solid #fff5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5c9d;
+}
+
+/* Animasi Seminar PPG — dipakai RollingWheel & latar watermark PPG */
+@keyframes ppgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ppgDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -320px 160px;
+  }
+}
+@keyframes ppgDrift2 {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 220px -120px;
+  }
+}

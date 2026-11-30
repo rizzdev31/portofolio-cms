@@ -1,0 +1,18 @@
+# Dev: database Postgres untuk CMS (Payload). App dijalankan via `npm run dev` saat development.
+# Untuk produksi di Proxmox, service `app` akan ditambahkan (lihat docs/ANALISIS-CMS-Payload.md).
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: portofolio-cms-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portofolio
+      POSTGRES_PASSWORD: portofolio_dev
+      POSTGRES_DB: portofolio
+    ports:
+      - "5433:5432" # host 5433 → container 5432 (hindari bentrok Postgres lokal lain)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

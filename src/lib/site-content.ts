@@ -1,0 +1,50 @@
+import 'server-only'
+
+import configPromise from '@payload-config'
+import { getPayload } from 'payload'
+
+import { content as staticContent } from '@/data/content'
+import type { SiteContent } from '@/types'
+
+// URL publik dari media yang diunggah (file ada di public/media → /media/<namafile>).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mediaUrl(m: any): string | null {
+  return m && typeof m === 'object' && m.filename ? `/media/${m.filename}` : null
+}
+
+// Ambil konten situs dari CMS (Payload), digabung di atas data statis sebagai fallback.
+// Dipakai di server component (layout/page). Field yang belum dipindah ke CMS tetap dari data statis.
+export async function getSiteContent(): Promise<SiteContent> {
+  try {
+    const payload = await getPayload({ config: configPromise })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const s = (await payload.findGlobal({ slug: 'settings', depth: 1 })) as any
+
+    return {
+      ...staticContent,
+      meta: {
+        nama: s?.nama || staticContent.meta.nama,
+        gelar: s?.gelar || staticContent.meta.gelar,
+        program: s?.program || staticContent.meta.program,
+        tahun: s?.tahun || staticContent.meta.tahun,
+        kampus: s?.kampus || staticContent.meta.kampus,
+        sekolah: s?.sekolah || staticContent.meta.sekolah,
+      },
+      logos: {
+        ppg: mediaUrl(s?.logoPpg) || staticContent.logos.ppg,
+        kemendikbud: mediaUrl(s?.logoKemendikbud) || staticContent.logos.kemendikbud,
+        ukwms: mediaUrl(s?.logoUkwms) || staticContent.logos.ukwms,
+      },
+      profil: {
+        ...staticContent.profil,
+        deskripsi:
+          Array.isArray(s?.introParagraf) && s.introParagraf.length
+            ? s.introParagraf.map((x: { teks?: string }) => x?.teks || '').filter(Boolean)
+            : staticContent.profil.deskripsi,
+      },
+    }
+  } catch {
+    // DB belum siap / error → pakai data statis supaya situs tetap tampil
+    return staticContent
+  }
+}
