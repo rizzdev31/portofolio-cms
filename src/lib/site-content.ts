@@ -36,6 +36,36 @@ export async function getSiteContent(): Promise<SiteContent> {
     const portalG = (await payload.findGlobal({ slug: 'portal' }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const petaG = (await payload.findGlobal({ slug: 'peta-penilaian' }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const videoG = (await payload.findGlobal({ slug: 'video', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const lokRes = (await payload
+      .find({ collection: 'lokasi', sort: 'urutan', depth: 1, limit: 50 })
+      .catch(() => null)) as any
+    const lokasi =
+      lokRes && Array.isArray(lokRes.docs) && lokRes.docs.length
+        ? lokRes.docs.map(
+            (d: {
+              id: unknown
+              nama?: string
+              namaPendek?: string
+              peran?: string
+              alamat?: string
+              logo?: unknown
+              embedMapUrl?: string
+              mapsLinkUrl?: string
+            }) => ({
+              id: String(d.id),
+              nama: d.nama || '',
+              namaPendek: d.namaPendek || '',
+              peran: d.peran || '',
+              alamat: d.alamat || '',
+              logo: mediaUrl(d.logo) || '',
+              embedMapUrl: d.embedMapUrl || '',
+              mapsLinkUrl: d.mapsLinkUrl || '',
+            }),
+          )
+        : staticContent.lokasi
 
     return {
       ...staticContent,
@@ -90,6 +120,16 @@ export async function getSiteContent(): Promise<SiteContent> {
         judul: petaG?.judul || staticContent.petaPenilaian.judul,
         subjudul: petaG?.subjudul || staticContent.petaPenilaian.subjudul,
       },
+      hero: {
+        ...staticContent.hero,
+        video: mediaUrl(videoG?.heroVideo) || staticContent.hero.video,
+        poster: mediaUrl(videoG?.heroPoster) || staticContent.hero.poster,
+        introVideo: mediaUrl(videoG?.introVideo) || staticContent.hero.introVideo,
+        introPoster: mediaUrl(videoG?.introPoster) || staticContent.hero.introPoster,
+        footerVideo: mediaUrl(videoG?.footerVideo) || staticContent.hero.footerVideo,
+        footerPoster: mediaUrl(videoG?.footerPoster) || staticContent.hero.footerPoster,
+      },
+      lokasi,
     }
   } catch {
     // DB belum siap / error → pakai data statis supaya situs tetap tampil

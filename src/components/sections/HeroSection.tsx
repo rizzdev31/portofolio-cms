@@ -2,14 +2,11 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { content } from "@/data/content";
 import { useSiteContent } from "@/lib/site-content-context";
 import { staggerContainer, fadeIn } from "@/lib/motion-variants";
 import Wordmark from "@/components/ui/Wordmark";
 import AliveImage from "@/components/ui/AliveImage";
 import HeroVideo from "./HeroVideo";
-
-const { hero } = content;
 
 /** Kolase foto + wordmark (fallback bila video hero belum tersedia). */
 function HeroCollage() {
@@ -59,7 +56,7 @@ function HeroCollage() {
 }
 
 export default function HeroSection() {
-  const { logos } = useSiteContent();
+  const { logos, hero } = useSiteContent();
   const logoRow = [
     { src: logos.ppg, label: "Pendidikan Profesi Guru Calon Guru 2026" },
     { src: logos.kemendikbud, label: "Dinaungi Oleh Kemendikbudristek" },

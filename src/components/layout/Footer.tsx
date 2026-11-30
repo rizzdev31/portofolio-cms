@@ -9,7 +9,7 @@ import Wordmark from "@/components/ui/Wordmark";
 import HeroVideo from "@/components/sections/HeroVideo";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
-const { footer, nav, hero } = content;
+const { footer, nav } = content;
 
 const socialIcon: Record<string, IconName> = {
   Instagram: "instagram",
@@ -18,7 +18,7 @@ const socialIcon: Record<string, IconName> = {
 };
 
 export default function Footer() {
-  const { meta } = useSiteContent();
+  const { meta, hero } = useSiteContent();
   const pathname = usePathname();
   const year = new Date().getFullYear();
   const navPills = nav.filter((n) => n.href !== "/");

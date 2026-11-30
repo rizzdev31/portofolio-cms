@@ -66,6 +66,35 @@ export async function GET() {
     }
   }
 
+  // Lokasi (hanya kalau koleksi masih kosong).
+  const existingLok = await payload.find({ collection: 'lokasi', limit: 1 })
+  let lokCreated = 0
+  if (existingLok.totalDocs === 0) {
+    for (let i = 0; i < content.lokasi.length; i++) {
+      const l = content.lokasi[i]
+      let logo: number | string | undefined
+      try {
+        if (l.logo) logo = await ensureMedia(l.logo, l.nama)
+      } catch {
+        logo = undefined
+      }
+      await payload.create({
+        collection: 'lokasi',
+        data: {
+          nama: l.nama,
+          namaPendek: l.namaPendek,
+          peran: l.peran,
+          alamat: l.alamat,
+          logo,
+          embedMapUrl: l.embedMapUrl,
+          mapsLinkUrl: l.mapsLinkUrl,
+          urutan: i,
+        },
+      })
+      lokCreated++
+    }
+  }
+
   await payload.updateGlobal({
     slug: 'portal',
     data: {
@@ -88,5 +117,8 @@ export async function GET() {
     },
   })
 
-  return NextResponse.json({ ok: true, message: `Seeded. Foto kegiatan dibuat: ${fkCreated}` })
+  return NextResponse.json({
+    ok: true,
+    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}`,
+  })
 }

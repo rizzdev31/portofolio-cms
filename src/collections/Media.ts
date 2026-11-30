@@ -11,7 +11,7 @@ export const Media: CollectionConfig = {
   access: { read: () => true },
   upload: {
     staticDir: path.resolve(process.cwd(), 'public/media'),
-    mimeTypes: ['image/*'],
+    mimeTypes: ['image/*', 'video/*'],
   },
   fields: [{ name: 'alt', type: 'text', label: 'Teks alternatif' }],
 }

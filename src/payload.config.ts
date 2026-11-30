@@ -8,11 +8,13 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
 import { FotoKegiatan } from './collections/FotoKegiatan'
+import { Lokasi } from './collections/Lokasi'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { PetaPenilaian } from './globals/PetaPenilaian'
 import { Portal } from './globals/Portal'
 import { Settings } from './globals/Settings'
+import { Video } from './globals/Video'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -24,8 +26,8 @@ export default buildConfig({
       titleSuffix: ' — Admin Portofolio',
     },
   },
-  collections: [Users, Media, FotoKegiatan],
-  globals: [Settings, Portal, PetaPenilaian],
+  collections: [Users, Media, FotoKegiatan, Lokasi],
+  globals: [Settings, Portal, PetaPenilaian, Video],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
