@@ -267,6 +267,12 @@ export interface Footer {
   sosial: SosialMedia[];
 }
 
+export interface PortalKartu {
+  eyebrow: string;
+  judul: string;
+  desc: string;
+}
+
 export interface SiteContent {
   meta: {
     nama: string;
@@ -323,4 +329,9 @@ export interface SiteContent {
   penarikan: Penarikan;
   modelGuru: ModelGuru;
   footer: Footer;
+  portal: {
+    ppl1: PortalKartu;
+    ppl2: PortalKartu;
+    ppg: PortalKartu;
+  };
 }

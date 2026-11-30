@@ -7,7 +7,7 @@ import type { CollectionConfig } from 'payload'
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Media', plural: 'Media' },
-  admin: { group: 'Konten Situs' },
+  admin: { group: '2. Media' },
   access: { read: () => true },
   upload: {
     staticDir: path.resolve(process.cwd(), 'public/media'),

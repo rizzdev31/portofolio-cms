@@ -10,6 +10,8 @@ import sharp from 'sharp'
 import { FotoKegiatan } from './collections/FotoKegiatan'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
+import { PetaPenilaian } from './globals/PetaPenilaian'
+import { Portal } from './globals/Portal'
 import { Settings } from './globals/Settings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -23,7 +25,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, FotoKegiatan],
-  globals: [Settings],
+  globals: [Settings, Portal, PetaPenilaian],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',

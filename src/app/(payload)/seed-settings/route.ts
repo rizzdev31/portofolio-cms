@@ -66,5 +66,27 @@ export async function GET() {
     }
   }
 
+  await payload.updateGlobal({
+    slug: 'portal',
+    data: {
+      ppl1Eyebrow: content.portal.ppl1.eyebrow,
+      ppl1Judul: content.portal.ppl1.judul,
+      ppl1Desc: content.portal.ppl1.desc,
+      ppl2Eyebrow: content.portal.ppl2.eyebrow,
+      ppl2Judul: content.portal.ppl2.judul,
+      ppl2Desc: content.portal.ppl2.desc,
+      ppgEyebrow: content.portal.ppg.eyebrow,
+      ppgJudul: content.portal.ppg.judul,
+      ppgDesc: content.portal.ppg.desc,
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'peta-penilaian',
+    data: {
+      judul: content.petaPenilaian.judul,
+      subjudul: content.petaPenilaian.subjudul,
+    },
+  })
+
   return NextResponse.json({ ok: true, message: `Seeded. Foto kegiatan dibuat: ${fkCreated}` })
 }

@@ -5,7 +5,7 @@ export const FotoKegiatan: CollectionConfig = {
   slug: 'foto-kegiatan',
   labels: { singular: 'Foto Kegiatan', plural: 'Foto Kegiatan' },
   admin: {
-    group: 'Konten Situs',
+    group: '1. Halaman Utama',
     useAsTitle: 'judul',
     defaultColumns: ['judul', 'urutan'],
   },

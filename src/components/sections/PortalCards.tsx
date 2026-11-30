@@ -5,6 +5,7 @@ import { motion, type Variants } from "framer-motion";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import Blossom from "@/components/ui/Blossom";
 import { content } from "@/data/content";
+import { useSiteContent } from "@/lib/site-content-context";
 import { ppl2Siklus } from "@/data/ppl2";
 
 /* ---------- data halaman tiap kotak ---------- */
@@ -254,6 +255,7 @@ function Card({
 }
 
 export default function PortalCards() {
+  const { portal } = useSiteContent();
   return (
     <section className="container-page">
       <div className="grid gap-6 md:grid-cols-3">
@@ -265,9 +267,9 @@ export default function PortalCards() {
             aura: "radial-gradient(circle at 50% 50%,#F9A8D4,transparent 70%)",
             kind: "flower",
             icon: "book",
-            eyebrow: "Bagian 1",
-            judul: "PPL 1",
-            desc: "Praktik Pengalaman Lapangan 1 — seluruh halaman portofolio.",
+            eyebrow: portal.ppl1.eyebrow,
+            judul: portal.ppl1.judul,
+            desc: portal.ppl1.desc,
           }}
         />
         <Card
@@ -278,9 +280,9 @@ export default function PortalCards() {
             aura: "radial-gradient(circle at 50% 50%,#C654C3,transparent 70%)",
             kind: "sparkle",
             icon: "slides",
-            eyebrow: "Bagian 2",
-            judul: "PPL 2",
-            desc: "Praktik Pengalaman Lapangan 2 di SMPN 18 Surabaya — beranda & tiap siklus.",
+            eyebrow: portal.ppl2.eyebrow,
+            judul: portal.ppl2.judul,
+            desc: portal.ppl2.desc,
           }}
         />
         <Card
@@ -291,9 +293,9 @@ export default function PortalCards() {
             aura: "radial-gradient(circle at 50% 50%,#74C0FC,transparent 70%)",
             kind: "bubble",
             icon: "star",
-            eyebrow: "Bagian 3",
-            judul: "Seminar PPG",
-            desc: "Seminar Pendidikan Profesi Guru 2026 — beranda, berkas, inovasi, mata kuliah, tugas & dokumentasi.",
+            eyebrow: portal.ppg.eyebrow,
+            judul: portal.ppg.judul,
+            desc: portal.ppg.desc,
           }}
         />
       </div>

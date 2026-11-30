@@ -815,6 +815,24 @@ export const content: SiteContent = {
       { platform: "YouTube", handle: "@AyuWulansari1", url: "https://www.youtube.com/@AyuWulansari1" },
     ],
   },
+
+  portal: {
+    ppl1: {
+      eyebrow: "Bagian 1",
+      judul: "PPL 1",
+      desc: "Praktik Pengalaman Lapangan 1 — seluruh halaman portofolio.",
+    },
+    ppl2: {
+      eyebrow: "Bagian 2",
+      judul: "PPL 2",
+      desc: "Praktik Pengalaman Lapangan 2 di SMPN 18 Surabaya — beranda & tiap siklus.",
+    },
+    ppg: {
+      eyebrow: "Bagian 3",
+      judul: "Seminar PPG",
+      desc: "Seminar Pendidikan Profesi Guru 2026 — beranda, berkas, inovasi, mata kuliah, tugas & dokumentasi.",
+    },
+  },
 };
 
 export default content;

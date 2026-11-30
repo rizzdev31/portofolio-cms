@@ -7,7 +7,7 @@ export const Users: CollectionConfig = {
   auth: true,
   admin: {
     useAsTitle: 'email',
-    group: 'Pengaturan',
+    group: '3. Pengguna',
     defaultColumns: ['name', 'email', 'roles'],
   },
   fields: [

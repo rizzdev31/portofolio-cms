@@ -4,7 +4,7 @@ import type { GlobalConfig } from 'payload'
 export const Settings: GlobalConfig = {
   slug: 'settings',
   label: 'Pengaturan Situs',
-  admin: { group: 'Konten Situs' },
+  admin: { group: '1. Halaman Utama' },
   access: { read: () => true },
   fields: [
     {

@@ -32,6 +32,11 @@ export async function getSiteContent(): Promise<SiteContent> {
           }))
         : staticContent.fotoKegiatan
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const portalG = (await payload.findGlobal({ slug: 'portal' }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const petaG = (await payload.findGlobal({ slug: 'peta-penilaian' }).catch(() => null)) as any
+
     return {
       ...staticContent,
       meta: {
@@ -63,6 +68,28 @@ export async function getSiteContent(): Promise<SiteContent> {
         },
       },
       fotoKegiatan,
+      portal: {
+        ppl1: {
+          eyebrow: portalG?.ppl1Eyebrow || staticContent.portal.ppl1.eyebrow,
+          judul: portalG?.ppl1Judul || staticContent.portal.ppl1.judul,
+          desc: portalG?.ppl1Desc || staticContent.portal.ppl1.desc,
+        },
+        ppl2: {
+          eyebrow: portalG?.ppl2Eyebrow || staticContent.portal.ppl2.eyebrow,
+          judul: portalG?.ppl2Judul || staticContent.portal.ppl2.judul,
+          desc: portalG?.ppl2Desc || staticContent.portal.ppl2.desc,
+        },
+        ppg: {
+          eyebrow: portalG?.ppgEyebrow || staticContent.portal.ppg.eyebrow,
+          judul: portalG?.ppgJudul || staticContent.portal.ppg.judul,
+          desc: portalG?.ppgDesc || staticContent.portal.ppg.desc,
+        },
+      },
+      petaPenilaian: {
+        ...staticContent.petaPenilaian,
+        judul: petaG?.judul || staticContent.petaPenilaian.judul,
+        subjudul: petaG?.subjudul || staticContent.petaPenilaian.subjudul,
+      },
     }
   } catch {
     // DB belum siap / error → pakai data statis supaya situs tetap tampil
