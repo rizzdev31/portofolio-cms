@@ -41,5 +41,16 @@ export const Settings: GlobalConfig = {
         },
       ],
     },
+    {
+      type: 'collapsible',
+      label: 'Foto Profil (unggah gambar)',
+      fields: [
+        { name: 'fotoKebaya', type: 'upload', relationTo: 'media', label: 'Foto Kebaya' },
+        { name: 'fotoGraduation', type: 'upload', relationTo: 'media', label: 'Foto Graduation' },
+        { name: 'fotoWisuda', type: 'upload', relationTo: 'media', label: 'Foto Wisuda' },
+        { name: 'fotoHandsup', type: 'upload', relationTo: 'media', label: 'Foto Hands-up' },
+        { name: 'fotoCheek', type: 'upload', relationTo: 'media', label: 'Foto Pipi (cheek)' },
+      ],
+    },
   ],
 }

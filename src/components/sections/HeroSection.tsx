@@ -9,17 +9,16 @@ import Wordmark from "@/components/ui/Wordmark";
 import AliveImage from "@/components/ui/AliveImage";
 import HeroVideo from "./HeroVideo";
 
-const { profil, meta, hero } = content;
-
-// Tiga foto cutout — tengah paling besar (sesuai desain)
-const collage = [
-  { src: profil.foto.handsup, wrap: "h-52 w-32 sm:h-72 sm:w-44 lg:h-80 lg:w-52", delay: 0.15, dur: 6 },
-  { src: profil.foto.cheek, wrap: "h-64 w-40 sm:h-96 sm:w-56 lg:h-[28rem] lg:w-72 z-10", delay: 0, dur: 5 },
-  { src: profil.foto.kebaya, wrap: "h-52 w-32 sm:h-72 sm:w-44 lg:h-80 lg:w-52", delay: 0.3, dur: 6.5 },
-];
+const { hero } = content;
 
 /** Kolase foto + wordmark (fallback bila video hero belum tersedia). */
 function HeroCollage() {
+  const { profil, meta } = useSiteContent();
+  const collage = [
+    { src: profil.foto.handsup, wrap: "h-52 w-32 sm:h-72 sm:w-44 lg:h-80 lg:w-52", delay: 0.15, dur: 6 },
+    { src: profil.foto.cheek, wrap: "h-64 w-40 sm:h-96 sm:w-56 lg:h-[28rem] lg:w-72 z-10", delay: 0, dur: 5 },
+    { src: profil.foto.kebaya, wrap: "h-52 w-32 sm:h-72 sm:w-44 lg:h-80 lg:w-52", delay: 0.3, dur: 6.5 },
+  ];
   return (
     <div className="relative">
       <motion.div

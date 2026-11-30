@@ -1,4 +1,4 @@
-// Route sementara (dev-only): isi Global "Pengaturan" + unggah logo dari data statis.
+// Route sementara (dev-only): isi Pengaturan + unggah logo/foto profil + foto kegiatan dari data statis.
 import path from 'path'
 
 import configPromise from '@payload-config'
@@ -15,8 +15,8 @@ export async function GET() {
   }
   const payload = await getPayload({ config: configPromise })
 
-  // Unggah logo ke koleksi Media (idempoten: pakai lagi bila sudah ada).
-  async function ensureLogo(publicPath: string, alt: string) {
+  // Unggah gambar ke koleksi Media (idempoten: pakai lagi bila sudah ada).
+  async function ensureMedia(publicPath: string, alt: string) {
     const filename = path.basename(publicPath)
     const existing = await payload.find({
       collection: 'media',
@@ -29,10 +29,7 @@ export async function GET() {
     return doc.id
   }
 
-  const logoPpg = await ensureLogo(content.logos.ppg, 'Logo PPG')
-  const logoKemendikbud = await ensureLogo(content.logos.kemendikbud, 'Logo Kemendikbud')
-  const logoUkwms = await ensureLogo(content.logos.ukwms, 'Logo UKWMS')
-
+  const pf = content.profil.foto
   await payload.updateGlobal({
     slug: 'settings',
     data: {
@@ -42,11 +39,32 @@ export async function GET() {
       tahun: content.meta.tahun,
       kampus: content.meta.kampus,
       sekolah: content.meta.sekolah,
-      logoPpg,
-      logoKemendikbud,
-      logoUkwms,
+      logoPpg: await ensureMedia(content.logos.ppg, 'Logo PPG'),
+      logoKemendikbud: await ensureMedia(content.logos.kemendikbud, 'Logo Kemendikbud'),
+      logoUkwms: await ensureMedia(content.logos.ukwms, 'Logo UKWMS'),
       introParagraf: content.profil.deskripsi.map((teks) => ({ teks })),
+      fotoKebaya: await ensureMedia(pf.kebaya, 'Foto Kebaya'),
+      fotoGraduation: await ensureMedia(pf.graduation, 'Foto Graduation'),
+      fotoWisuda: await ensureMedia(pf.wisuda, 'Foto Wisuda'),
+      fotoHandsup: await ensureMedia(pf.handsup, 'Foto Hands-up'),
+      fotoCheek: await ensureMedia(pf.cheek, 'Foto Cheek'),
     },
   })
-  return NextResponse.json({ ok: true, message: 'Pengaturan + logo ter-seed' })
+
+  // Foto kegiatan (hanya kalau koleksi masih kosong, hindari duplikat).
+  const existingFK = await payload.find({ collection: 'foto-kegiatan', limit: 1 })
+  let fkCreated = 0
+  if (existingFK.totalDocs === 0) {
+    for (let i = 0; i < content.fotoKegiatan.length; i++) {
+      const f = content.fotoKegiatan[i]
+      const gambar = await ensureMedia(f.image, f.judul)
+      await payload.create({
+        collection: 'foto-kegiatan',
+        data: { gambar, judul: f.judul, urutan: i },
+      })
+      fkCreated++
+    }
+  }
+
+  return NextResponse.json({ ok: true, message: `Seeded. Foto kegiatan dibuat: ${fkCreated}` })
 }

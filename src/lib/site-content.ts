@@ -19,6 +19,18 @@ export async function getSiteContent(): Promise<SiteContent> {
     const payload = await getPayload({ config: configPromise })
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const s = (await payload.findGlobal({ slug: 'settings', depth: 1 })) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const fkRes = (await payload
+      .find({ collection: 'foto-kegiatan', sort: 'urutan', depth: 1, limit: 100 })
+      .catch(() => null)) as any
+    const fotoKegiatan =
+      fkRes && Array.isArray(fkRes.docs) && fkRes.docs.length
+        ? fkRes.docs.map((d: { id: unknown; judul?: string; gambar?: unknown }) => ({
+            id: String(d.id),
+            judul: d.judul || '',
+            image: mediaUrl(d.gambar) || '',
+          }))
+        : staticContent.fotoKegiatan
 
     return {
       ...staticContent,
@@ -41,7 +53,16 @@ export async function getSiteContent(): Promise<SiteContent> {
           Array.isArray(s?.introParagraf) && s.introParagraf.length
             ? s.introParagraf.map((x: { teks?: string }) => x?.teks || '').filter(Boolean)
             : staticContent.profil.deskripsi,
+        foto: {
+          ...staticContent.profil.foto,
+          kebaya: mediaUrl(s?.fotoKebaya) || staticContent.profil.foto.kebaya,
+          graduation: mediaUrl(s?.fotoGraduation) || staticContent.profil.foto.graduation,
+          wisuda: mediaUrl(s?.fotoWisuda) || staticContent.profil.foto.wisuda,
+          handsup: mediaUrl(s?.fotoHandsup) || staticContent.profil.foto.handsup,
+          cheek: mediaUrl(s?.fotoCheek) || staticContent.profil.foto.cheek,
+        },
       },
+      fotoKegiatan,
     }
   } catch {
     // DB belum siap / error → pakai data statis supaya situs tetap tampil

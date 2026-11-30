@@ -7,6 +7,7 @@ import { id } from '@payloadcms/translations/languages/id'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
+import { FotoKegiatan } from './collections/FotoKegiatan'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { Settings } from './globals/Settings'
@@ -21,7 +22,7 @@ export default buildConfig({
       titleSuffix: ' — Admin Portofolio',
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, FotoKegiatan],
   globals: [Settings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
