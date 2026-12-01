@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 import { NextResponse } from 'next/server'
 
 import { content } from '@/data/content'
+import { defaultPortalPills } from '@/data/portal-pills'
 
 export const dynamic = 'force-dynamic'
 
@@ -126,27 +127,44 @@ export async function GET() {
     lokHeading++
   }
 
-  await payload.updateGlobal({
-    slug: 'portal',
-    data: {
-      ppl1Eyebrow: content.portal.ppl1.eyebrow,
-      ppl1Judul: content.portal.ppl1.judul,
-      ppl1Desc: content.portal.ppl1.desc,
-      ppl2Eyebrow: content.portal.ppl2.eyebrow,
-      ppl2Judul: content.portal.ppl2.judul,
-      ppl2Desc: content.portal.ppl2.desc,
-      ppgEyebrow: content.portal.ppg.eyebrow,
-      ppgJudul: content.portal.ppg.judul,
-      ppgDesc: content.portal.ppg.desc,
-    },
-  })
-  await payload.updateGlobal({
-    slug: 'peta-penilaian',
-    data: {
-      judul: content.petaPenilaian.judul,
-      subjudul: content.petaPenilaian.subjudul,
-    },
-  })
+  // Portal: teks + pills (pills hanya diisi bila masih kosong, agar edit admin tak tertimpa).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const portalNow = (await payload.findGlobal({ slug: 'portal' }).catch(() => null)) as any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const portalData: any = {
+    ppl1Eyebrow: content.portal.ppl1.eyebrow,
+    ppl1Judul: content.portal.ppl1.judul,
+    ppl1Desc: content.portal.ppl1.desc,
+    ppl2Eyebrow: content.portal.ppl2.eyebrow,
+    ppl2Judul: content.portal.ppl2.judul,
+    ppl2Desc: content.portal.ppl2.desc,
+    ppgEyebrow: content.portal.ppg.eyebrow,
+    ppgJudul: content.portal.ppg.judul,
+    ppgDesc: content.portal.ppg.desc,
+  }
+  if (!portalNow?.ppl1Pills?.length) portalData.ppl1Pills = defaultPortalPills.ppl1
+  if (!portalNow?.ppl2Pills?.length) portalData.ppl2Pills = defaultPortalPills.ppl2
+  if (!portalNow?.ppgPills?.length) portalData.ppgPills = defaultPortalPills.ppg
+  await payload.updateGlobal({ slug: 'portal', data: portalData })
+
+  // Peta Penilaian: judul/subjudul + groups (groups hanya diisi bila masih kosong).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const petaNow = (await payload.findGlobal({ slug: 'peta-penilaian' }).catch(() => null)) as any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const petaData: any = {
+    judul: content.petaPenilaian.judul,
+    subjudul: content.petaPenilaian.subjudul,
+  }
+  if (!petaNow?.groups?.length) {
+    petaData.groups = content.petaPenilaian.groups.map((g) => ({
+      id: g.id,
+      kode: g.kode,
+      judul: g.judul,
+      ikon: g.ikon,
+      items: g.items.map((it) => ({ label: it.label, href: it.href })),
+    }))
+  }
+  await payload.updateGlobal({ slug: 'peta-penilaian', data: petaData })
 
   return NextResponse.json({
     ok: true,

@@ -4,49 +4,8 @@ import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import Blossom from "@/components/ui/Blossom";
-import { content } from "@/data/content";
 import { useSiteContent } from "@/lib/site-content-context";
-import { ppl2Siklus } from "@/data/ppl2";
-
-/* ---------- data halaman tiap kotak ---------- */
-const ppl1Pages = content.nav.filter((n) => n.href !== "/");
-
-const shortPpl2: Record<string, string> = {
-  "Siklus PPLT": "Siklus PPLT",
-  "Siklus 1 PPLM": "Siklus 1",
-  "Siklus 2 PPLM": "Siklus 2",
-  "Siklus 3 PPLM": "Siklus 3",
-  "Siklus 4 PPLM": "Siklus 4",
-  "Non Mengajar": "Non Mengajar",
-};
-const ppl2Pages = [
-  { label: "Beranda", href: "/ppl2" },
-  ...ppl2Siklus.map((s) => ({
-    label: shortPpl2[s.label] ?? s.label,
-    href: `/ppl2/${s.slug}/${s.halaman[0].slug}`,
-  })),
-  // Kategori lintas-siklus → arahkan ke Peta Penilaian di beranda (daftar 5 siklus)
-  { label: "Analisis Video", href: "/ppl2#panduan-dosen" },
-  { label: "Penilaian Guru Pamong", href: "/ppl2#panduan-dosen" },
-  { label: "Dokumentasi", href: "/ppl2/non-mengajar/foto" },
-];
-
-// Seluruh isi bagian Seminar PPG (halaman internal + folder tugas Drive)
-const ppgPages = [
-  { label: "Beranda", href: "/ppg" },
-  { label: "Berkas Seminar", href: "/ppg/berkas" },
-  { label: "Inovasi Pembelajaran", href: "/ppg/inovasi" },
-  { label: "Classroom Management", href: "/ppg/cm" },
-  { label: "Proyek Kepemimpinan", href: "/ppg/pk" },
-  { label: "Pemb. Sosial Emosional", href: "/ppg/pse" },
-  { label: "Pemb. Mendalam (PMAL)", href: "/ppg/pmal" },
-  { label: "Tugas PPLT", href: "https://drive.google.com/drive/folders/1UcEdYoCe7kFIa_6QD_y5f3WAeFkPCs86" },
-  { label: "Tugas PPDP", href: "https://drive.google.com/drive/folders/1FDjGFgTO1frgclcLQpifO2fJhN28Eef1" },
-  { label: "Growth Mindset", href: "https://drive.google.com/drive/folders/1GAjU-yTsXThd69rS6YZQ_WTQaTopUwSV" },
-  { label: "Tugas PMAD", href: "https://drive.google.com/drive/folders/1bZY7I-QTR51QeZDmsYNxbmq4sIV90Yb3" },
-  { label: "Tugas FPPN", href: "https://drive.google.com/drive/folders/1W-M_BPwAk4brjNb8dICwTgNOquYY_k23" },
-  { label: "CT UAS", href: "/portofolio-ct-ayuwulansari#uas" },
-];
+import { defaultPortalPills } from "@/data/portal-pills";
 
 const pillClass =
   "rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-semibold backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white/30";
@@ -261,7 +220,7 @@ export default function PortalCards() {
       <div className="grid gap-6 md:grid-cols-3">
         <Card
           href="/profil"
-          pages={ppl1Pages}
+          pages={portal.ppl1.pills ?? defaultPortalPills.ppl1}
           theme={{
             grad: "linear-gradient(145deg,#F9A8D4 0%,#EC4899 52%,#9D174D 100%)",
             aura: "radial-gradient(circle at 50% 50%,#F9A8D4,transparent 70%)",
@@ -274,7 +233,7 @@ export default function PortalCards() {
         />
         <Card
           href="/ppl2"
-          pages={ppl2Pages}
+          pages={portal.ppl2.pills ?? defaultPortalPills.ppl2}
           theme={{
             grad: "linear-gradient(145deg,#C654C3 0%,#8E1EA2 55%,#4A0E55 100%)",
             aura: "radial-gradient(circle at 50% 50%,#C654C3,transparent 70%)",
@@ -287,7 +246,7 @@ export default function PortalCards() {
         />
         <Card
           href="/ppg"
-          pages={ppgPages}
+          pages={portal.ppg.pills ?? defaultPortalPills.ppg}
           theme={{
             grad: "linear-gradient(145deg,#74C0FC 0%,#4DABF7 52%,#1864AB 100%)",
             aura: "radial-gradient(circle at 50% 50%,#74C0FC,transparent 70%)",

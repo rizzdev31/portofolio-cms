@@ -4,7 +4,18 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 
 import { content as staticContent } from '@/data/content'
+import { defaultPortalPills } from '@/data/portal-pills'
 import type { SiteContent } from '@/types'
+
+// Ambil daftar pill {label, href} dari global Portal; fallback ke bawaan bila kosong.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function pills(arr: any, fallback: { label: string; href: string }[]) {
+  return Array.isArray(arr) && arr.length
+    ? arr
+        .map((p: { label?: string; href?: string }) => ({ label: p?.label || '', href: p?.href || '' }))
+        .filter((p: { label: string; href: string }) => p.label && p.href)
+    : fallback
+}
 
 // URL publik dari media yang diunggah (file ada di public/media → /media/<namafile>).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -113,22 +124,47 @@ export async function getSiteContent(): Promise<SiteContent> {
           eyebrow: portalG?.ppl1Eyebrow || staticContent.portal.ppl1.eyebrow,
           judul: portalG?.ppl1Judul || staticContent.portal.ppl1.judul,
           desc: portalG?.ppl1Desc || staticContent.portal.ppl1.desc,
+          pills: pills(portalG?.ppl1Pills, defaultPortalPills.ppl1),
         },
         ppl2: {
           eyebrow: portalG?.ppl2Eyebrow || staticContent.portal.ppl2.eyebrow,
           judul: portalG?.ppl2Judul || staticContent.portal.ppl2.judul,
           desc: portalG?.ppl2Desc || staticContent.portal.ppl2.desc,
+          pills: pills(portalG?.ppl2Pills, defaultPortalPills.ppl2),
         },
         ppg: {
           eyebrow: portalG?.ppgEyebrow || staticContent.portal.ppg.eyebrow,
           judul: portalG?.ppgJudul || staticContent.portal.ppg.judul,
           desc: portalG?.ppgDesc || staticContent.portal.ppg.desc,
+          pills: pills(portalG?.ppgPills, defaultPortalPills.ppg),
         },
       },
       petaPenilaian: {
         ...staticContent.petaPenilaian,
         judul: petaG?.judul || staticContent.petaPenilaian.judul,
         subjudul: petaG?.subjudul || staticContent.petaPenilaian.subjudul,
+        groups:
+          Array.isArray(petaG?.groups) && petaG.groups.length
+            ? petaG.groups.map(
+                (g: {
+                  id?: string
+                  kode?: string
+                  judul?: string
+                  ikon?: string
+                  items?: { label?: string; href?: string }[]
+                }) => ({
+                  id: g.id || '',
+                  kode: g.kode || '',
+                  judul: g.judul || '',
+                  ikon: g.ikon || 'document',
+                  items: Array.isArray(g.items)
+                    ? g.items
+                        .map((it) => ({ label: it?.label || '', href: it?.href || '' }))
+                        .filter((it) => it.label && it.href)
+                    : [],
+                }),
+              )
+            : staticContent.petaPenilaian.groups,
       },
       hero: {
         ...staticContent.hero,

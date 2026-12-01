@@ -276,6 +276,8 @@ export interface PortalKartu {
   eyebrow: string;
   judul: string;
   desc: string;
+  /** Tombol link kecil di dalam kartu (opsional — fallback ke default bila kosong) */
+  pills?: { label: string; href: string }[];
 }
 
 export interface SiteContent {
