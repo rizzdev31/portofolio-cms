@@ -201,7 +201,7 @@ function Card({
               <Link
                 href={href}
                 className="relative mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-5 py-2.5 text-sm font-bold text-[#8E1EA2] shadow-pill transition-transform hover:scale-105"
-                style={{ color: theme.kind === "flower" ? "#9D174D" : theme.kind === "bubble" ? "#1864AB" : "#8E1EA2" }}
+                style={{ color: theme.kind === "flower" ? "color-mix(in srgb, rgb(var(--card1)) 55%, black)" : theme.kind === "bubble" ? "color-mix(in srgb, rgb(var(--card3)) 55%, black)" : "color-mix(in srgb, rgb(var(--card2)) 55%, black)" }}
               >
                 Masuk {theme.judul} <Icon name="arrowRight" size={16} />
               </Link>
@@ -222,8 +222,8 @@ export default function PortalCards() {
           href="/profil"
           pages={portal.ppl1.pills ?? defaultPortalPills.ppl1}
           theme={{
-            grad: "linear-gradient(145deg,#F9A8D4 0%,#EC4899 52%,#9D174D 100%)",
-            aura: "radial-gradient(circle at 50% 50%,#F9A8D4,transparent 70%)",
+            grad: "linear-gradient(145deg, color-mix(in srgb, rgb(var(--card1)) 55%, white) 0%, rgb(var(--card1)) 52%, color-mix(in srgb, rgb(var(--card1)) 45%, black) 100%)",
+            aura: "radial-gradient(circle at 50% 50%, color-mix(in srgb, rgb(var(--card1)) 55%, white), transparent 70%)",
             kind: "flower",
             icon: "book",
             eyebrow: portal.ppl1.eyebrow,
@@ -235,8 +235,8 @@ export default function PortalCards() {
           href="/ppl2"
           pages={portal.ppl2.pills ?? defaultPortalPills.ppl2}
           theme={{
-            grad: "linear-gradient(145deg,#C654C3 0%,#8E1EA2 55%,#4A0E55 100%)",
-            aura: "radial-gradient(circle at 50% 50%,#C654C3,transparent 70%)",
+            grad: "linear-gradient(145deg, color-mix(in srgb, rgb(var(--card2)) 55%, white) 0%, rgb(var(--card2)) 55%, color-mix(in srgb, rgb(var(--card2)) 45%, black) 100%)",
+            aura: "radial-gradient(circle at 50% 50%, color-mix(in srgb, rgb(var(--card2)) 55%, white), transparent 70%)",
             kind: "sparkle",
             icon: "slides",
             eyebrow: portal.ppl2.eyebrow,
@@ -248,8 +248,8 @@ export default function PortalCards() {
           href="/ppg"
           pages={portal.ppg.pills ?? defaultPortalPills.ppg}
           theme={{
-            grad: "linear-gradient(145deg,#74C0FC 0%,#4DABF7 52%,#1864AB 100%)",
-            aura: "radial-gradient(circle at 50% 50%,#74C0FC,transparent 70%)",
+            grad: "linear-gradient(145deg, color-mix(in srgb, rgb(var(--card3)) 55%, white) 0%, rgb(var(--card3)) 52%, color-mix(in srgb, rgb(var(--card3)) 45%, black) 100%)",
+            aura: "radial-gradient(circle at 50% 50%, color-mix(in srgb, rgb(var(--card3)) 55%, white), transparent 70%)",
             kind: "bubble",
             icon: "star",
             eyebrow: portal.ppg.eyebrow,

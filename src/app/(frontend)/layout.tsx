@@ -8,6 +8,7 @@ import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import NavScopeProvider from "@/components/layout/NavScope";
 import { getSiteContent } from "@/lib/site-content";
 import { SiteContentProvider } from "@/lib/site-content-context";
+import { buildThemeCss } from "@/lib/theme";
 
 const sans = Poppins({
   subsets: ["latin"],
@@ -70,12 +71,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const site = await getSiteContent();
+  const themeCss = buildThemeCss(site.tema);
   return (
     <html
       lang="id"
       className={`${sans.variable} ${display.variable} ${script.variable}`}
     >
       <body className="flex min-h-screen flex-col">
+        {themeCss ? (
+          <style id="tema-warna" dangerouslySetInnerHTML={{ __html: themeCss }} />
+        ) : null}
         <SiteContentProvider value={site}>
           <NavScopeProvider>
             <Navbar />

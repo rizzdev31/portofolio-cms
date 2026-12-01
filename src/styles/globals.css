@@ -5,6 +5,30 @@
 @layer base {
   :root {
     color-scheme: light;
+
+    /* Token warna tema (channel "R G B") — bisa ditimpa dinamis dari CMS (Tema Warna).
+       Nilai di sini = tampilan bawaan (pink) agar tetap identik bila CMS kosong. */
+    --blossom-50: 255 241 247;
+    --blossom-100: 255 224 238;
+    --blossom-200: 255 206 227;
+    --blossom-300: 255 153 206;
+    --blossom-400: 255 133 187;
+    --blossom-500: 253 131 185;
+    --blossom-600: 236 90 155;
+    --blossom-700: 159 56 107;
+    --blossom-800: 130 44 87;
+    --blossom-900: 95 31 63;
+    --ink: 2 26 84;
+    --ink-soft: 69 70 80;
+    --ink-muted: 117 118 129;
+    --navy: 2 26 84;
+    --navy-light: 27 42 99;
+    --navy-deep: 0 5 32;
+    --bg-page: 255 253 248;
+    --accent: 255 251 222;
+    --card1: 236 72 153;
+    --card2: 142 30 162;
+    --card3: 24 100 171;
   }
 
   html {
@@ -14,9 +38,9 @@
   body {
     @apply bg-cream text-ink-soft font-sans antialiased;
     background-image:
-      radial-gradient(circle at 10% 6%, rgba(255, 206, 227, 0.30) 0%, transparent 40%),
-      radial-gradient(circle at 92% 14%, rgba(255, 153, 206, 0.18) 0%, transparent 38%),
-      radial-gradient(circle at 50% 100%, rgba(255, 251, 222, 0.35) 0%, transparent 45%);
+      radial-gradient(circle at 10% 6%, rgb(var(--blossom-200) / 0.30) 0%, transparent 40%),
+      radial-gradient(circle at 92% 14%, rgb(var(--blossom-300) / 0.18) 0%, transparent 38%),
+      radial-gradient(circle at 50% 100%, rgb(var(--accent) / 0.35) 0%, transparent 45%);
     background-attachment: fixed;
   }
 

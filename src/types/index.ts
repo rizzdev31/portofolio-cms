@@ -341,4 +341,16 @@ export interface SiteContent {
     ppl2: PortalKartu;
     ppg: PortalKartu;
   };
+  /** Tema warna (dari CMS) — dipakai layout untuk inject CSS variable. */
+  tema?: {
+    preset?: string;
+    primary?: string;
+    textHeading?: string;
+    textBody?: string;
+    bgPage?: string;
+    accent?: string;
+    card1?: string;
+    card2?: string;
+    card3?: string;
+  };
 }

@@ -17,37 +17,36 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Palet utama pink (diekstrak dari SVG desain: #FD83B9, #FF85BB, #FFCEE3)
+        // Palet utama pink — membaca CSS variable (bisa diubah dinamis dari CMS Tema Warna).
         blossom: {
-          50: "#fff1f7",
-          100: "#ffe0ee",
-          200: "#ffcee3", // light pink desain
-          300: "#ff99ce", // desain
-          400: "#ff85bb", // desain
-          500: "#fd83b9", // PRIMARY (desain)
-          600: "#ec5a9b",
-          700: "#9f386b", // rose tua desain
-          800: "#822c57",
-          900: "#5f1f3f",
+          50: "rgb(var(--blossom-50) / <alpha-value>)",
+          100: "rgb(var(--blossom-100) / <alpha-value>)",
+          200: "rgb(var(--blossom-200) / <alpha-value>)",
+          300: "rgb(var(--blossom-300) / <alpha-value>)",
+          400: "rgb(var(--blossom-400) / <alpha-value>)",
+          500: "rgb(var(--blossom-500) / <alpha-value>)",
+          600: "rgb(var(--blossom-600) / <alpha-value>)",
+          700: "rgb(var(--blossom-700) / <alpha-value>)",
+          800: "rgb(var(--blossom-800) / <alpha-value>)",
+          900: "rgb(var(--blossom-900) / <alpha-value>)",
         },
         blush: {
           50: "#fffafc",
           100: "#fdeef4",
           200: "#fbdce9",
         },
-        cream: "#fffdf8",
-        // Krem / kuning lembut desain (#FFFBDE)
-        creamy: "#fffbde",
-        // Teks: navy desain (#021A54) untuk heading, abu untuk body
+        cream: "rgb(var(--bg-page) / <alpha-value>)",
+        creamy: "rgb(var(--accent) / <alpha-value>)",
+        // Teks: heading navy + abu body (semua via CSS variable).
         ink: {
-          DEFAULT: "#021a54", // navy desain — heading & teks kuat
-          soft: "#454650", // abu gelap — body
-          muted: "#757681", // abu — caption
+          DEFAULT: "rgb(var(--ink) / <alpha-value>)",
+          soft: "rgb(var(--ink-soft) / <alpha-value>)",
+          muted: "rgb(var(--ink-muted) / <alpha-value>)",
         },
         navy: {
-          DEFAULT: "#021a54",
-          light: "#1b2a63",
-          deep: "#000520",
+          DEFAULT: "rgb(var(--navy) / <alpha-value>)",
+          light: "rgb(var(--navy-light) / <alpha-value>)",
+          deep: "rgb(var(--navy-deep) / <alpha-value>)",
         },
         // Aksen pendukung
         lilac: "#c89bf0",
@@ -77,11 +76,11 @@ const config: Config = {
       },
       backgroundImage: {
         "blossom-gradient":
-          "linear-gradient(135deg, #ff99ce 0%, #fd83b9 50%, #ec5a9b 100%)",
+          "linear-gradient(135deg, rgb(var(--blossom-300)) 0%, rgb(var(--blossom-500)) 50%, rgb(var(--blossom-600)) 100%)",
         "cream-gradient":
-          "linear-gradient(180deg, #fffdf8 0%, #ffe0ee 100%)",
+          "linear-gradient(180deg, rgb(var(--bg-page)) 0%, rgb(var(--blossom-100)) 100%)",
         "soft-radial":
-          "radial-gradient(circle at 30% 20%, #ffe0ee 0%, transparent 60%)",
+          "radial-gradient(circle at 30% 20%, rgb(var(--blossom-100)) 0%, transparent 60%)",
       },
       keyframes: {
         float: {

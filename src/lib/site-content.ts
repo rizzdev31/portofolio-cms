@@ -50,6 +50,8 @@ export async function getSiteContent(): Promise<SiteContent> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const videoG = (await payload.findGlobal({ slug: 'video', depth: 1 }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const temaG = (await payload.findGlobal({ slug: 'tema-warna' }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const lokRes = (await payload
       .find({ collection: 'lokasi', sort: 'urutan', depth: 1, limit: 50 })
       .catch(() => null)) as any
@@ -176,6 +178,19 @@ export async function getSiteContent(): Promise<SiteContent> {
         footerPoster: mediaUrl(videoG?.footerPoster) || staticContent.hero.footerPoster,
       },
       lokasi,
+      tema: temaG
+        ? {
+            preset: temaG.preset || 'pink',
+            primary: temaG.primary || '',
+            textHeading: temaG.textHeading || '',
+            textBody: temaG.textBody || '',
+            bgPage: temaG.bgPage || '',
+            accent: temaG.accent || '',
+            card1: temaG.card1 || '',
+            card2: temaG.card2 || '',
+            card3: temaG.card3 || '',
+          }
+        : undefined,
     }
   } catch {
     // DB belum siap / error → pakai data statis supaya situs tetap tampil
