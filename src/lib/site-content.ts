@@ -54,6 +54,11 @@ export async function getSiteContent(): Promise<SiteContent> {
               logo?: unknown
               embedMapUrl?: string
               mapsLinkUrl?: string
+              sectionEyebrow?: string
+              judulAwal?: string
+              judulHighlight?: string
+              judulAkhir?: string
+              sectionSubjudul?: string
             }) => ({
               id: String(d.id),
               nama: d.nama || '',
@@ -63,6 +68,11 @@ export async function getSiteContent(): Promise<SiteContent> {
               logo: mediaUrl(d.logo) || '',
               embedMapUrl: d.embedMapUrl || '',
               mapsLinkUrl: d.mapsLinkUrl || '',
+              sectionEyebrow: d.sectionEyebrow || '',
+              judulAwal: d.judulAwal || '',
+              judulHighlight: d.judulHighlight || d.nama || '',
+              judulAkhir: d.judulAkhir || '',
+              sectionSubjudul: d.sectionSubjudul || '',
             }),
           )
         : staticContent.lokasi

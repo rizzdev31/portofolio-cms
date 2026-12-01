@@ -85,14 +85,15 @@ export default function DashboardPage() {
       <section className="container-page flex flex-col gap-8">
         <SectionTitle
           blossom
-          eyebrow="LPTK"
+          eyebrow={lokasi[0].sectionEyebrow}
           title={
             <>
-              LPTK <span className="text-blossom-500">Universitas Katolik</span> Widya
-              Mandala Surabaya
+              {lokasi[0].judulAwal}
+              <span className="text-blossom-500">{lokasi[0].judulHighlight}</span>
+              {lokasi[0].judulAkhir}
             </>
           }
-          subtitle="( Lembaga Pendidik Tenaga Kependidikan )"
+          subtitle={lokasi[0].sectionSubjudul}
         />
         <LocationSection lokasi={lokasi[0]} />
       </section>
@@ -101,13 +102,15 @@ export default function DashboardPage() {
       <section className="container-page flex flex-col gap-8">
         <SectionTitle
           blossom
-          eyebrow="Lokasi PPL"
+          eyebrow={lokasi[1].sectionEyebrow}
           title={
             <>
-              Lokasi Praktik Pengalaman Lapangan{" "}
-              <span className="text-blossom-500">SMP Negeri 18 Surabaya</span>
+              {lokasi[1].judulAwal}
+              <span className="text-blossom-500">{lokasi[1].judulHighlight}</span>
+              {lokasi[1].judulAkhir}
             </>
           }
+          subtitle={lokasi[1].sectionSubjudul}
         />
         <LocationSection lokasi={lokasi[1]} reverse />
       </section>

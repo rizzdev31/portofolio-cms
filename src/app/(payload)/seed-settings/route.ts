@@ -89,10 +89,41 @@ export async function GET() {
           embedMapUrl: l.embedMapUrl,
           mapsLinkUrl: l.mapsLinkUrl,
           urutan: i,
+          sectionEyebrow: l.sectionEyebrow,
+          judulAwal: l.judulAwal,
+          judulHighlight: l.judulHighlight,
+          judulAkhir: l.judulAkhir,
+          sectionSubjudul: l.sectionSubjudul,
         },
       })
       lokCreated++
     }
+  }
+
+  // Lengkapi field judul section pada dokumen lokasi yang sudah ada (cocok via urutan).
+  let lokHeading = 0
+  for (let i = 0; i < content.lokasi.length; i++) {
+    const l = content.lokasi[i]
+    if (l.sectionEyebrow === undefined && l.judulAwal === undefined) continue
+    const found = await payload.find({
+      collection: 'lokasi',
+      where: { urutan: { equals: i } },
+      limit: 1,
+    })
+    const doc = found.docs[0]
+    if (!doc) continue
+    await payload.update({
+      collection: 'lokasi',
+      id: doc.id,
+      data: {
+        sectionEyebrow: l.sectionEyebrow,
+        judulAwal: l.judulAwal,
+        judulHighlight: l.judulHighlight,
+        judulAkhir: l.judulAkhir,
+        sectionSubjudul: l.sectionSubjudul,
+      },
+    })
+    lokHeading++
   }
 
   await payload.updateGlobal({
@@ -119,6 +150,6 @@ export async function GET() {
 
   return NextResponse.json({
     ok: true,
-    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}`,
+    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}`,
   })
 }

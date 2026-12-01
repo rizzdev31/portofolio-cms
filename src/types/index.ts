@@ -69,6 +69,11 @@ export interface Lokasi {
   embedMapUrl: string;
   mapsLinkUrl: string;
   badge?: string;
+  sectionEyebrow?: string;
+  judulAwal?: string;
+  judulHighlight?: string;
+  judulAkhir?: string;
+  sectionSubjudul?: string;
 }
 
 export interface FotoKegiatan {
