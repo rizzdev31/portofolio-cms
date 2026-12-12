@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import StaggerGrid from "@/components/motion/StaggerGrid";
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   description: "Profil Ayu Wulansari, S.Pd — mahasiswa PPG Calon Guru 2026.",
 };
 
-export default function ProfilPage() {
-  const { profil, hero } = content;
+export default async function ProfilPage() {
+  const { profil, hero } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-20">

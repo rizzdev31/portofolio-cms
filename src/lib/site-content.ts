@@ -52,6 +52,14 @@ export async function getSiteContent(): Promise<SiteContent> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const temaG = (await payload.findGlobal({ slug: 'tema-warna' }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const profG = (await payload.findGlobal({ slug: 'profil-page', depth: 1 }).catch(() => null)) as any
+
+    // Teks paragraf dari array {teks} → string[]; fallback ke statis.
+    const paras = (arr: unknown, fb: string[]): string[] =>
+      Array.isArray(arr) && arr.length
+        ? (arr as { teks?: string }[]).map((x) => x?.teks || '').filter(Boolean)
+        : fb
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const lokRes = (await payload
       .find({ collection: 'lokasi', sort: 'urutan', depth: 1, limit: 50 })
       .catch(() => null)) as any
@@ -119,6 +127,56 @@ export async function getSiteContent(): Promise<SiteContent> {
           handsup: mediaUrl(s?.fotoHandsup) || staticContent.profil.foto.handsup,
           cheek: mediaUrl(s?.fotoCheek) || staticContent.profil.foto.cheek,
         },
+        intro: {
+          judul: profG?.introJudul || staticContent.profil.intro.judul,
+          body: paras(profG?.introBody, staticContent.profil.intro.body),
+        },
+        perkenalan: {
+          judul: profG?.perkenalanJudul || staticContent.profil.perkenalan.judul,
+          body: paras(profG?.perkenalanBody, staticContent.profil.perkenalan.body),
+        },
+        quoteKiHajar: {
+          teks: profG?.quoteTeks || staticContent.profil.quoteKiHajar.teks,
+          oleh: profG?.quoteOleh || staticContent.profil.quoteKiHajar.oleh,
+        },
+        pribadiBanner: profG?.pribadiBanner || staticContent.profil.pribadiBanner,
+        riwayat: {
+          ...staticContent.profil.riwayat,
+          intro: profG?.riwayatIntro || staticContent.profil.riwayat.intro,
+          pendidikan:
+            Array.isArray(profG?.pendidikan) && profG.pendidikan.length
+              ? profG.pendidikan.map(
+                  (p: { jenjang?: string; nama?: string; tahun?: string; logo?: unknown; mapsUrl?: string }, i: number) => ({
+                    jenjang: p.jenjang || '',
+                    nama: p.nama || '',
+                    tahun: p.tahun || '',
+                    logo: mediaUrl(p.logo) || staticContent.profil.riwayat.pendidikan[i]?.logo || '',
+                    mapsUrl: p.mapsUrl || '',
+                  }),
+                )
+              : staticContent.profil.riwayat.pendidikan,
+        },
+        daerah: {
+          ...staticContent.profil.daerah,
+          subjudul: profG?.daerahSubjudul || staticContent.profil.daerah.subjudul,
+          body: profG?.daerahBody || staticContent.profil.daerah.body,
+          monumen: mediaUrl(profG?.daerahMonumen) || staticContent.profil.daerah.monumen,
+          cards:
+            Array.isArray(profG?.daerahCards) && profG.daerahCards.length
+              ? profG.daerahCards.map(
+                  (c: { judul?: string; deskripsi?: string; image?: unknown; youtubeId?: string }, i: number) => ({
+                    judul: c.judul || '',
+                    deskripsi: c.deskripsi || '',
+                    image: mediaUrl(c.image) || staticContent.profil.daerah.cards[i]?.image || '',
+                    youtubeId: c.youtubeId || '',
+                  }),
+                )
+              : staticContent.profil.daerah.cards,
+        },
+        pesan: {
+          teks: profG?.pesanTeks || staticContent.profil.pesan.teks,
+          oleh: profG?.pesanOleh || staticContent.profil.pesan.oleh,
+        },
       },
       fotoKegiatan,
       portal: {
@@ -176,6 +234,15 @@ export async function getSiteContent(): Promise<SiteContent> {
         introPoster: mediaUrl(videoG?.introPoster) || staticContent.hero.introPoster,
         footerVideo: mediaUrl(videoG?.footerVideo) || staticContent.hero.footerVideo,
         footerPoster: mediaUrl(videoG?.footerPoster) || staticContent.hero.footerPoster,
+        // Video khusus halaman Profil (dari global Profil)
+        akuVideo: mediaUrl(profG?.akuVideo) || staticContent.hero.akuVideo,
+        akuPoster: mediaUrl(profG?.akuPoster) || staticContent.hero.akuPoster,
+        profilVideo: mediaUrl(profG?.profilVideo) || staticContent.hero.profilVideo,
+        profilPoster: mediaUrl(profG?.profilPoster) || staticContent.hero.profilPoster,
+        daerahVideo: mediaUrl(profG?.daerahVideo) || staticContent.hero.daerahVideo,
+        daerahPoster: mediaUrl(profG?.daerahPoster) || staticContent.hero.daerahPoster,
+        pesanVideo: mediaUrl(profG?.pesanVideo) || staticContent.hero.pesanVideo,
+        pesanPoster: mediaUrl(profG?.pesanPoster) || staticContent.hero.pesanPoster,
       },
       lokasi,
       tema: temaG

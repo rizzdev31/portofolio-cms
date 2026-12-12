@@ -166,8 +166,70 @@ export async function GET() {
   }
   await payload.updateGlobal({ slug: 'peta-penilaian', data: petaData })
 
+  // Unggah media yang bisa gagal (file tak ada) tanpa menggagalkan seed.
+  const tryMedia = async (p: string | undefined, alt: string) => {
+    if (!p) return undefined
+    try {
+      return await ensureMedia(p, alt)
+    } catch {
+      return undefined
+    }
+  }
+
+  // Profil (halaman PPL 1): isi hanya bila global masih kosong (jangan timpa edit admin).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const profNow = (await payload.findGlobal({ slug: 'profil-page' }).catch(() => null)) as any
+  let profSeeded = 0
+  if (!profNow?.introJudul) {
+    const pr = content.profil
+    const pendidikan = []
+    for (const p of pr.riwayat.pendidikan) {
+      pendidikan.push({
+        jenjang: p.jenjang,
+        nama: p.nama,
+        tahun: p.tahun || '',
+        logo: await tryMedia(p.logo, p.nama),
+        mapsUrl: p.mapsUrl || '',
+      })
+    }
+    const daerahCards = []
+    for (const c of pr.daerah.cards) {
+      daerahCards.push({
+        judul: c.judul,
+        deskripsi: c.deskripsi,
+        image: await tryMedia(c.image, c.judul),
+        youtubeId: c.youtubeId || '',
+      })
+    }
+    await payload.updateGlobal({
+      slug: 'profil-page',
+      data: {
+        introJudul: pr.intro.judul,
+        introBody: pr.intro.body.map((teks) => ({ teks })),
+        perkenalanJudul: pr.perkenalan.judul,
+        perkenalanBody: pr.perkenalan.body.map((teks) => ({ teks })),
+        quoteTeks: pr.quoteKiHajar.teks,
+        quoteOleh: pr.quoteKiHajar.oleh,
+        pribadiBanner: pr.pribadiBanner,
+        riwayatIntro: pr.riwayat.intro,
+        pendidikan,
+        daerahSubjudul: pr.daerah.subjudul,
+        daerahBody: pr.daerah.body,
+        daerahMonumen: await tryMedia(pr.daerah.monumen, 'Monumen daerah'),
+        daerahCards,
+        pesanTeks: pr.pesan.teks,
+        pesanOleh: pr.pesan.oleh,
+        akuVideo: await tryMedia(content.hero.akuVideo, 'Video Aku Ayu'),
+        profilVideo: await tryMedia(content.hero.profilVideo, 'Video perkenalan'),
+        daerahVideo: await tryMedia(content.hero.daerahVideo, 'Video daerah'),
+        pesanVideo: await tryMedia(content.hero.pesanVideo, 'Video pesan'),
+      },
+    })
+    profSeeded = 1
+  }
+
   return NextResponse.json({
     ok: true,
-    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}`,
+    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}, Profil: ${profSeeded}`,
   })
 }

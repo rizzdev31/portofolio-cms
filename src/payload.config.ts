@@ -13,6 +13,7 @@ import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { PetaPenilaian } from './globals/PetaPenilaian'
 import { Portal } from './globals/Portal'
+import { Profil } from './globals/Profil'
 import { Settings } from './globals/Settings'
 import { TemaWarna } from './globals/TemaWarna'
 import { Video } from './globals/Video'
@@ -28,7 +29,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, FotoKegiatan, Lokasi],
-  globals: [Settings, Portal, PetaPenilaian, Video, TemaWarna],
+  globals: [Settings, Portal, PetaPenilaian, Video, TemaWarna, Profil],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
