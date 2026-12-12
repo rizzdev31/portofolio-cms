@@ -61,6 +61,10 @@ export async function getSiteContent(): Promise<SiteContent> {
     const vidG = (await payload.findGlobal({ slug: 'video-page' }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const lpG = (await payload.findGlobal({ slug: 'lampiran-penilaian-page' }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const dokG = (await payload.findGlobal({ slug: 'dokumentasi-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const artG = (await payload.findGlobal({ slug: 'artefak-lampiran-page', depth: 1 }).catch(() => null)) as any
 
     // Teks paragraf dari array {teks} → string[]; fallback ke statis.
     const paras = (arr: unknown, fb: string[]): string[] =>
@@ -317,6 +321,69 @@ export async function getSiteContent(): Promise<SiteContent> {
                 driveFileId: it.driveFileId || '',
               }))
             : staticContent.lampiranPenilaian.items,
+      },
+      siklus:
+        Array.isArray(artG?.siklus) && artG.siklus.length
+          ? artG.siklus.map(
+              (
+                sk: {
+                  label?: string
+                  cover?: unknown
+                  galeri?: { image?: unknown }[]
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  dokumen?: any[]
+                },
+                i: number,
+              ) => ({
+                id: `s${i + 1}`,
+                label: sk.label || '',
+                cover: mediaUrl(sk.cover) || staticContent.siklus[i]?.cover || '',
+                galeri: Array.isArray(sk.galeri)
+                  ? sk.galeri.map((g, j) => mediaUrl(g?.image) || staticContent.siklus[i]?.galeri[j] || '').filter(Boolean)
+                  : staticContent.siklus[i]?.galeri || [],
+                dokumen: Array.isArray(sk.dokumen)
+                  ? sk.dokumen.map((d: { jenis?: string; judul?: string; subjudul?: string; driveFileId?: string; aksi?: string; files?: { judul?: string; driveFileId?: string }[] }) => ({
+                      jenis: d.jenis || 'Modul Ajar',
+                      judul: d.judul || '',
+                      subjudul: d.subjudul || '',
+                      driveFileId: d.driveFileId || '',
+                      aksi: d.aksi || 'View PDF',
+                      files: Array.isArray(d.files) && d.files.length
+                        ? d.files.map((f) => ({ judul: f?.judul || '', driveFileId: f?.driveFileId || '' }))
+                        : undefined,
+                    }))
+                  : staticContent.siklus[i]?.dokumen || [],
+              }),
+            )
+          : staticContent.siklus,
+      artefakCover: mediaUrl(artG?.cover) || '/assets/lampiran/sampul-1.jpg',
+      dokumentasi:
+        Array.isArray(dokG?.items) && dokG.items.length
+          ? dokG.items.map(
+              (d: { judul?: string; keterangan?: string; image?: unknown; tilt?: number }, i: number) => ({
+                id: `d${i + 1}`,
+                judul: d.judul || '',
+                keterangan: d.keterangan || '',
+                image: mediaUrl(d.image) || staticContent.dokumentasi[i]?.image || '',
+                tilt: typeof d.tilt === 'number' ? d.tilt : staticContent.dokumentasi[i]?.tilt,
+              }),
+            )
+          : staticContent.dokumentasi,
+      dokumentasiIntro: {
+        judul: dokG?.introJudul || staticContent.dokumentasiIntro.judul,
+        body: paras(dokG?.introBody, staticContent.dokumentasiIntro.body),
+        stats:
+          Array.isArray(dokG?.stats) && dokG.stats.length
+            ? dokG.stats.map((s: { angka?: string; label?: string }) => ({ angka: s.angka || '', label: s.label || '' }))
+            : staticContent.dokumentasiIntro.stats,
+      },
+      penarikan: {
+        ...staticContent.penarikan,
+        subjudul: dokG?.penarikanSubjudul || staticContent.penarikan.subjudul,
+        foto:
+          Array.isArray(dokG?.penarikanFoto) && dokG.penarikanFoto.length
+            ? dokG.penarikanFoto.map((f: { image?: unknown }, i: number) => mediaUrl(f?.image) || staticContent.penarikan.foto[i] || '').filter(Boolean)
+            : staticContent.penarikan.foto,
       },
       lokasi,
       tema: temaG

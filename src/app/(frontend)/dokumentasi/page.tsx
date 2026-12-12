@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import DocGallery from "@/components/sections/DocGallery";
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Dokumentasi kegiatan pembelajaran dan akademik di SMPN 18 Surabaya.",
 };
 
-export default function DokumentasiPage() {
-  const { dokumentasi, dokumentasiIntro, penarikan } = content;
+export default async function DokumentasiPage() {
+  const { dokumentasi, dokumentasiIntro, penarikan } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-14">

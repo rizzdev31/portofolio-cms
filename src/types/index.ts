@@ -320,6 +320,8 @@ export interface SiteContent {
   nav: NavItem[];
   profil: Profil;
   lokasi: Lokasi[];
+  /** Foto sampul halaman Artefak (opsional, dari CMS) */
+  artefakCover?: string;
   fotoKegiatan: FotoKegiatan[];
   artefak: ArtefakAnalisis;
   /** Kontak cepat (tombol Collab → WhatsApp) */

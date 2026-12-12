@@ -315,8 +315,70 @@ export async function GET() {
     lpSeeded = 1
   }
 
+  // Dokumentasi
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const dokNow = (await payload.findGlobal({ slug: 'dokumentasi-page' }).catch(() => null)) as any
+  let dokSeeded = 0
+  if (!dokNow?.items?.length) {
+    const items = []
+    for (const d of content.dokumentasi) {
+      items.push({
+        judul: d.judul,
+        keterangan: d.keterangan || '',
+        image: await tryMedia(d.image, d.judul),
+        tilt: d.tilt ?? 0,
+      })
+    }
+    const penarikanFoto = []
+    for (const f of content.penarikan.foto) {
+      penarikanFoto.push({ image: await tryMedia(f, 'Foto penarikan') })
+    }
+    await payload.updateGlobal({
+      slug: 'dokumentasi-page',
+      data: {
+        introJudul: content.dokumentasiIntro.judul,
+        introBody: content.dokumentasiIntro.body.map((teks) => ({ teks })),
+        stats: content.dokumentasiIntro.stats.map((s) => ({ angka: s.angka, label: s.label })),
+        items,
+        penarikanSubjudul: content.penarikan.subjudul,
+        penarikanFoto,
+      },
+    })
+    dokSeeded = 1
+  }
+
+  // Artefak (Lampiran)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const artNow = (await payload.findGlobal({ slug: 'artefak-lampiran-page' }).catch(() => null)) as any
+  let artSeeded = 0
+  if (!artNow?.siklus?.length) {
+    const siklus = []
+    for (const sk of content.siklus) {
+      const galeri = []
+      for (const g of sk.galeri) galeri.push({ image: await tryMedia(g, sk.label) })
+      siklus.push({
+        label: sk.label,
+        cover: await tryMedia(sk.cover, sk.label),
+        galeri,
+        dokumen: sk.dokumen.map((d) => ({
+          jenis: d.jenis,
+          judul: d.judul,
+          subjudul: d.subjudul,
+          driveFileId: d.driveFileId || '',
+          aksi: d.aksi,
+          files: (d.files || []).map((f) => ({ judul: f.judul, driveFileId: f.driveFileId })),
+        })),
+      })
+    }
+    await payload.updateGlobal({
+      slug: 'artefak-lampiran-page',
+      data: { cover: await tryMedia('/assets/lampiran/sampul-1.jpg', 'Sampul artefak'), siklus },
+    })
+    artSeeded = 1
+  }
+
   return NextResponse.json({
     ok: true,
-    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}, Profil: ${profSeeded}, Filosofi: ${filoSeeded}, Refleksi: ${reflSeeded}, Video: ${vidSeeded}, LampiranPenilaian: ${lpSeeded}`,
+    message: `Seeded. Profil:${profSeeded} Filosofi:${filoSeeded} Refleksi:${reflSeeded} Video:${vidSeeded} LampPenilaian:${lpSeeded} Dokumentasi:${dokSeeded} Artefak:${artSeeded}`,
   })
 }
