@@ -11,9 +11,11 @@ import { FotoKegiatan } from './collections/FotoKegiatan'
 import { Lokasi } from './collections/Lokasi'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
+import { Filosofi } from './globals/Filosofi'
 import { PetaPenilaian } from './globals/PetaPenilaian'
 import { Portal } from './globals/Portal'
 import { Profil } from './globals/Profil'
+import { Refleksi } from './globals/Refleksi'
 import { Settings } from './globals/Settings'
 import { TemaWarna } from './globals/TemaWarna'
 import { Video } from './globals/Video'
@@ -29,7 +31,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, FotoKegiatan, Lokasi],
-  globals: [Settings, Portal, PetaPenilaian, Video, TemaWarna, Profil],
+  globals: [Settings, Portal, PetaPenilaian, Video, TemaWarna, Profil, Filosofi, Refleksi],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import QuoteBand from "@/components/ui/QuoteBand";
 import Icon, { type IconName } from "@/components/ui/Icon";
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     "Refleksi akhir PPL Terbimbing: hal yang dipelajari, pengalaman menantang, umpan balik, dan penutup.",
 };
 
-export default function RefleksiPage() {
-  const r = content.refleksi;
+export default async function RefleksiPage() {
+  const { refleksi: r } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-14">

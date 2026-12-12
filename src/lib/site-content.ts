@@ -53,6 +53,10 @@ export async function getSiteContent(): Promise<SiteContent> {
     const temaG = (await payload.findGlobal({ slug: 'tema-warna' }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const profG = (await payload.findGlobal({ slug: 'profil-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const filoG = (await payload.findGlobal({ slug: 'filosofi-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const reflG = (await payload.findGlobal({ slug: 'refleksi-page', depth: 1 }).catch(() => null)) as any
 
     // Teks paragraf dari array {teks} → string[]; fallback ke statis.
     const paras = (arr: unknown, fb: string[]): string[] =>
@@ -243,6 +247,47 @@ export async function getSiteContent(): Promise<SiteContent> {
         daerahPoster: mediaUrl(profG?.daerahPoster) || staticContent.hero.daerahPoster,
         pesanVideo: mediaUrl(profG?.pesanVideo) || staticContent.hero.pesanVideo,
         pesanPoster: mediaUrl(profG?.pesanPoster) || staticContent.hero.pesanPoster,
+      },
+      refleksi: {
+        ...staticContent.refleksi,
+        judul: reflG?.judul || staticContent.refleksi.judul,
+        intro: reflG?.intro || staticContent.refleksi.intro,
+        sampul: mediaUrl(reflG?.sampul) || staticContent.refleksi.sampul,
+        fotoTengah: mediaUrl(reflG?.fotoTengah) || staticContent.refleksi.fotoTengah,
+        blok:
+          Array.isArray(reflG?.blok) && reflG.blok.length
+            ? reflG.blok.map(
+                (b: { judul?: string; ikon?: string; paragraf?: { teks?: string }[] }, i: number) => ({
+                  judul: b.judul || '',
+                  ikon: b.ikon || staticContent.refleksi.blok[i]?.ikon || 'book',
+                  paragraf: paras(b.paragraf, staticContent.refleksi.blok[i]?.paragraf || []),
+                }),
+              )
+            : staticContent.refleksi.blok,
+        penutup: {
+          judul: reflG?.penutupJudul || staticContent.refleksi.penutup.judul,
+          paragraf: paras(reflG?.penutupParagraf, staticContent.refleksi.penutup.paragraf),
+          quote: {
+            teks: reflG?.quoteTeks || staticContent.refleksi.penutup.quote.teks,
+            oleh: reflG?.quoteOleh || staticContent.refleksi.penutup.quote.oleh,
+          },
+        },
+      },
+      filosofi: {
+        ...staticContent.filosofi,
+        judul: filoG?.judul || staticContent.filosofi.judul,
+        intro: filoG?.intro || staticContent.filosofi.intro,
+        mindmap: mediaUrl(filoG?.mindmap) || staticContent.filosofi.mindmap,
+        blok:
+          Array.isArray(filoG?.blok) && filoG.blok.length
+            ? filoG.blok.map(
+                (b: { judul?: string; foto?: unknown; teks?: string }, i: number) => ({
+                  judul: b.judul || '',
+                  foto: mediaUrl(b.foto) || staticContent.filosofi.blok[i]?.foto || '',
+                  teks: b.teks || '',
+                }),
+              )
+            : staticContent.filosofi.blok,
       },
       lokasi,
       tema: temaG

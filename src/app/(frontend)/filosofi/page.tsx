@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import Icon from "@/components/ui/Icon";
 import Blossom from "@/components/ui/Blossom";
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: "Filosofi mengajar Ayu Wulansari, S.Pd — menuntun, bermakna, dan terus bertumbuh.",
 };
 
-export default function FilosofiPage() {
-  const f = content.filosofi;
+export default async function FilosofiPage() {
+  const { filosofi: f } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-16">

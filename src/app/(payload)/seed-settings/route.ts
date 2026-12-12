@@ -228,8 +228,57 @@ export async function GET() {
     profSeeded = 1
   }
 
+  // Filosofi Mengajar
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const filoNow = (await payload.findGlobal({ slug: 'filosofi-page' }).catch(() => null)) as any
+  let filoSeeded = 0
+  if (!filoNow?.judul) {
+    const fl = content.filosofi
+    const blok = []
+    for (const b of fl.blok) {
+      blok.push({ judul: b.judul, foto: await tryMedia(b.foto, b.judul), teks: b.teks })
+    }
+    await payload.updateGlobal({
+      slug: 'filosofi-page',
+      data: {
+        judul: fl.judul,
+        intro: fl.intro,
+        mindmap: await tryMedia(fl.mindmap, 'Mind map filosofi'),
+        blok,
+      },
+    })
+    filoSeeded = 1
+  }
+
+  // Refleksi Akhir PPLT
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const reflNow = (await payload.findGlobal({ slug: 'refleksi-page' }).catch(() => null)) as any
+  let reflSeeded = 0
+  if (!reflNow?.judul) {
+    const rf = content.refleksi
+    await payload.updateGlobal({
+      slug: 'refleksi-page',
+      data: {
+        judul: rf.judul,
+        intro: rf.intro,
+        sampul: await tryMedia(rf.sampul, 'Sampul refleksi'),
+        fotoTengah: await tryMedia(rf.fotoTengah, 'Foto tengah refleksi'),
+        blok: rf.blok.map((b) => ({
+          judul: b.judul,
+          ikon: b.ikon,
+          paragraf: b.paragraf.map((teks) => ({ teks })),
+        })),
+        penutupJudul: rf.penutup.judul,
+        penutupParagraf: rf.penutup.paragraf.map((teks) => ({ teks })),
+        quoteTeks: rf.penutup.quote.teks,
+        quoteOleh: rf.penutup.quote.oleh,
+      },
+    })
+    reflSeeded = 1
+  }
+
   return NextResponse.json({
     ok: true,
-    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}, Profil: ${profSeeded}`,
+    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}, Profil: ${profSeeded}, Filosofi: ${filoSeeded}, Refleksi: ${reflSeeded}`,
   })
 }
