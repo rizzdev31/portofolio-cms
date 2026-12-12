@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Icon from "@/components/ui/Icon";
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: "Penilaian Guru Pamong setiap siklus pembelajaran di SMPN 18 Surabaya.",
 };
 
-export default function LampiranPenilaianPage() {
-  const { lampiranPenilaian: lp } = content;
+export default async function LampiranPenilaianPage() {
+  const { lampiranPenilaian: lp } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-12">

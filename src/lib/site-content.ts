@@ -57,6 +57,10 @@ export async function getSiteContent(): Promise<SiteContent> {
     const filoG = (await payload.findGlobal({ slug: 'filosofi-page', depth: 1 }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const reflG = (await payload.findGlobal({ slug: 'refleksi-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const vidG = (await payload.findGlobal({ slug: 'video-page' }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const lpG = (await payload.findGlobal({ slug: 'lampiran-penilaian-page' }).catch(() => null)) as any
 
     // Teks paragraf dari array {teks} → string[]; fallback ke statis.
     const paras = (arr: unknown, fb: string[]): string[] =>
@@ -288,6 +292,31 @@ export async function getSiteContent(): Promise<SiteContent> {
                 }),
               )
             : staticContent.filosofi.blok,
+      },
+      video:
+        Array.isArray(vidG?.items) && vidG.items.length
+          ? vidG.items.map(
+              (v: { judul?: string; deskripsi?: string; kategori?: string; youtubeId?: string }, i: number) => ({
+                id: `v${i}`,
+                judul: v.judul || '',
+                deskripsi: v.deskripsi || '',
+                kategori: v.kategori || '',
+                youtubeId: v.youtubeId || '',
+              }),
+            )
+          : staticContent.video,
+      lampiranPenilaian: {
+        ...staticContent.lampiranPenilaian,
+        judul: lpG?.judul || staticContent.lampiranPenilaian.judul,
+        subjudul: lpG?.subjudul || staticContent.lampiranPenilaian.subjudul,
+        items:
+          Array.isArray(lpG?.items) && lpG.items.length
+            ? lpG.items.map((it: { siklus?: string; driveFileId?: string }, i: number) => ({
+                id: `pgp${i + 1}`,
+                siklus: it.siklus || '',
+                driveFileId: it.driveFileId || '',
+              }))
+            : staticContent.lampiranPenilaian.items,
       },
       lokasi,
       tema: temaG

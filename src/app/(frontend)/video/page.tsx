@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import VideoCard from "@/components/cards/VideoCard";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import Blossom from "@/components/ui/Blossom";
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Video pembelajaran praktik mengajar tiap siklus di SMPN 18 Surabaya.",
 };
 
-export default function VideoPage() {
-  const { video, meta } = content;
+export default async function VideoPage() {
+  const { video, meta } = await getSiteContent();
 
   return (
     <div className="flex flex-col gap-14">

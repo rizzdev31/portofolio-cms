@@ -277,8 +277,46 @@ export async function GET() {
     reflSeeded = 1
   }
 
+  // Video Pembelajaran
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const vidNow = (await payload.findGlobal({ slug: 'video-page' }).catch(() => null)) as any
+  let vidSeeded = 0
+  if (!vidNow?.items?.length) {
+    await payload.updateGlobal({
+      slug: 'video-page',
+      data: {
+        items: content.video.map((v) => ({
+          judul: v.judul,
+          deskripsi: v.deskripsi,
+          kategori: v.kategori,
+          youtubeId: v.youtubeId,
+        })),
+      },
+    })
+    vidSeeded = 1
+  }
+
+  // Lampiran Penilaian
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const lpNow = (await payload.findGlobal({ slug: 'lampiran-penilaian-page' }).catch(() => null)) as any
+  let lpSeeded = 0
+  if (!lpNow?.judul) {
+    await payload.updateGlobal({
+      slug: 'lampiran-penilaian-page',
+      data: {
+        judul: content.lampiranPenilaian.judul,
+        subjudul: content.lampiranPenilaian.subjudul,
+        items: content.lampiranPenilaian.items.map((it) => ({
+          siklus: it.siklus,
+          driveFileId: it.driveFileId,
+        })),
+      },
+    })
+    lpSeeded = 1
+  }
+
   return NextResponse.json({
     ok: true,
-    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}, Profil: ${profSeeded}, Filosofi: ${filoSeeded}, Refleksi: ${reflSeeded}`,
+    message: `Seeded. Foto kegiatan: ${fkCreated}, Lokasi: ${lokCreated}, Judul lokasi: ${lokHeading}, Profil: ${profSeeded}, Filosofi: ${filoSeeded}, Refleksi: ${reflSeeded}, Video: ${vidSeeded}, LampiranPenilaian: ${lpSeeded}`,
   })
 }
