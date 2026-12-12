@@ -11,9 +11,12 @@ import { FotoKegiatan } from './collections/FotoKegiatan'
 import { Lokasi } from './collections/Lokasi'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
+import { AnalisisArtefak } from './globals/AnalisisArtefak'
+import { AnalisisMendalam } from './globals/AnalisisMendalam'
 import { ArtefakLampiran } from './globals/ArtefakLampiran'
 import { Dokumentasi } from './globals/Dokumentasi'
 import { Filosofi } from './globals/Filosofi'
+import { ModelGuru } from './globals/ModelGuru'
 import { LampiranPenilaian } from './globals/LampiranPenilaian'
 import { PetaPenilaian } from './globals/PetaPenilaian'
 import { Portal } from './globals/Portal'
@@ -38,7 +41,7 @@ export default buildConfig({
   globals: [
     Settings, Portal, PetaPenilaian, Video, TemaWarna,
     Profil, Filosofi, Refleksi, VideoPage, LampiranPenilaian,
-    Dokumentasi, ArtefakLampiran,
+    Dokumentasi, ArtefakLampiran, AnalisisArtefak, AnalisisMendalam, ModelGuru,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

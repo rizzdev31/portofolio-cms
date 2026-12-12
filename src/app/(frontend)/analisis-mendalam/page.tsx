@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import StaggerGrid from "@/components/motion/StaggerGrid";
 import AnalisisCard from "@/components/cards/AnalisisCard";
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     "Hasil analisis mendalam perangkat pembelajaran tiap siklus: modul ajar, media, LKPD, dan penilaian guru pamong.",
 };
 
-export default function AnalisisMendalamPage() {
-  const { analisisMendalam: am } = content;
+export default async function AnalisisMendalamPage() {
+  const { analisisMendalam: am } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-16">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import StaggerGrid from "@/components/motion/StaggerGrid";
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   description: "Analisis artefak pembelajaran di SMPN 18 Surabaya.",
 };
 
-export default function ArtefakPage() {
-  const a = content.artefak;
+export default async function ArtefakPage() {
+  const { artefak: a } = await getSiteContent();
 
   return (
     <div className="container-page flex flex-col gap-16">

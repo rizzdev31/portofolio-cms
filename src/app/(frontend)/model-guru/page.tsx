@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { content } from "@/data/content";
+import { getSiteContent } from "@/lib/site-content";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import StaggerGrid from "@/components/motion/StaggerGrid";
 import InfoCard from "@/components/cards/InfoCard";
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description: "Model guru, kompetensi, dan karakter yang ingin dibangun sebagai pendidik.",
 };
 
-export default function ModelGuruPage() {
-  const m = content.modelGuru;
+export default async function ModelGuruPage() {
+  const m = (await getSiteContent()).modelGuru;
 
   return (
     <div className="container-page flex flex-col gap-16">

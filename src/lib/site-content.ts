@@ -65,6 +65,25 @@ export async function getSiteContent(): Promise<SiteContent> {
     const dokG = (await payload.findGlobal({ slug: 'dokumentasi-page', depth: 1 }).catch(() => null)) as any
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const artG = (await payload.findGlobal({ slug: 'artefak-lampiran-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const aaG = (await payload.findGlobal({ slug: 'analisis-artefak-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const amG = (await payload.findGlobal({ slug: 'analisis-mendalam-page', depth: 1 }).catch(() => null)) as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mgG = (await payload.findGlobal({ slug: 'model-guru-page', depth: 1 }).catch(() => null)) as any
+
+    // Kartu {judul, isi} dari array; fallback statis.
+    const kartu = (
+      arr: unknown,
+      fb: { judul: string; isi: string; ikon?: string }[],
+    ): { judul: string; isi: string; ikon?: string }[] =>
+      Array.isArray(arr) && arr.length
+        ? (arr as { judul?: string; isi?: string; ikon?: string }[]).map((c) => ({
+            judul: c.judul || '',
+            isi: c.isi || '',
+            ...(c.ikon ? { ikon: c.ikon } : {}),
+          }))
+        : fb
 
     // Teks paragraf dari array {teks} → string[]; fallback ke statis.
     const paras = (arr: unknown, fb: string[]): string[] =>
@@ -384,6 +403,112 @@ export async function getSiteContent(): Promise<SiteContent> {
           Array.isArray(dokG?.penarikanFoto) && dokG.penarikanFoto.length
             ? dokG.penarikanFoto.map((f: { image?: unknown }, i: number) => mediaUrl(f?.image) || staticContent.penarikan.foto[i] || '').filter(Boolean)
             : staticContent.penarikan.foto,
+      },
+      artefak: {
+        ...staticContent.artefak,
+        judul: aaG?.judul || staticContent.artefak.judul,
+        sekolah: aaG?.sekolah || staticContent.artefak.sekolah,
+        badge: aaG?.badge || staticContent.artefak.badge,
+        heroImage: mediaUrl(aaG?.heroImage) || staticContent.artefak.heroImage,
+        fotoModel:
+          Array.isArray(aaG?.fotoModel) && aaG.fotoModel.length
+            ? aaG.fotoModel.map((f: { image?: unknown }, i: number) => mediaUrl(f?.image) || staticContent.artefak.fotoModel[i] || '').filter(Boolean)
+            : staticContent.artefak.fotoModel,
+        kendala: {
+          ...staticContent.artefak.kendala,
+          intro: aaG?.kendalaIntro || staticContent.artefak.kendala.intro,
+          items: kartu(aaG?.kendalaItems, staticContent.artefak.kendala.items),
+        },
+        bannerNavy: aaG?.bannerNavy || staticContent.artefak.bannerNavy,
+        teoriPedagogik: {
+          ...staticContent.artefak.teoriPedagogik,
+          intro: aaG?.teoriIntro || staticContent.artefak.teoriPedagogik.intro,
+          items: kartu(aaG?.teoriItems, staticContent.artefak.teoriPedagogik.items),
+        },
+        modelPembelajaran: {
+          ...staticContent.artefak.modelPembelajaran,
+          intro: aaG?.modelIntro || staticContent.artefak.modelPembelajaran.intro,
+          items: kartu(aaG?.modelItems, staticContent.artefak.modelPembelajaran.items),
+        },
+        faktorKeberhasilan: {
+          ...staticContent.artefak.faktorKeberhasilan,
+          intro: aaG?.faktorIntro || staticContent.artefak.faktorKeberhasilan.intro,
+          items: kartu(aaG?.faktorItems, staticContent.artefak.faktorKeberhasilan.items),
+        },
+        rencanaPerubahan: {
+          ...staticContent.artefak.rencanaPerubahan,
+          body: paras(aaG?.rencanaBody, staticContent.artefak.rencanaPerubahan.body),
+          image: mediaUrl(aaG?.rencanaImage) || staticContent.artefak.rencanaPerubahan.image,
+        },
+      },
+      analisisMendalam: {
+        ...staticContent.analisisMendalam,
+        judul: amG?.judul || staticContent.analisisMendalam.judul,
+        subjudul: amG?.subjudul || staticContent.analisisMendalam.subjudul,
+        mindmap: mediaUrl(amG?.mindmap) || staticContent.analisisMendalam.mindmap,
+        siklus:
+          Array.isArray(amG?.siklus) && amG.siklus.length
+            ? amG.siklus.map(
+                (
+                  sk: { label?: string; cover?: unknown; analisis?: { judul?: string; ikon?: string; isi?: string; bagian?: { label?: string; teks?: string }[] }[] },
+                  i: number,
+                ) => ({
+                  id: `am${i + 1}`,
+                  label: sk.label || '',
+                  cover: mediaUrl(sk.cover) || staticContent.analisisMendalam.siklus[i]?.cover || '',
+                  analisis: Array.isArray(sk.analisis)
+                    ? sk.analisis.map((an) => {
+                        const bagian = Array.isArray(an.bagian)
+                          ? an.bagian.map((b) => ({ label: b?.label || '', teks: b?.teks || '' })).filter((b) => b.label || b.teks)
+                          : []
+                        return {
+                          judul: an.judul || '',
+                          ikon: an.ikon || 'book',
+                          ...(bagian.length ? { bagian } : { isi: an.isi || '' }),
+                        }
+                      })
+                    : staticContent.analisisMendalam.siklus[i]?.analisis || [],
+                }),
+              )
+            : staticContent.analisisMendalam.siklus,
+      },
+      modelGuru: {
+        ...staticContent.modelGuru,
+        judul: mgG?.judul || staticContent.modelGuru.judul,
+        pertanyaan: mgG?.pertanyaan || staticContent.modelGuru.pertanyaan,
+        badges:
+          Array.isArray(mgG?.badges) && mgG.badges.length
+            ? mgG.badges.map((b: { teks?: string }) => b?.teks || '').filter(Boolean)
+            : staticContent.modelGuru.badges,
+        fotoHero: mediaUrl(mgG?.fotoHero) || staticContent.modelGuru.fotoHero,
+        galeri:
+          Array.isArray(mgG?.galeri) && mgG.galeri.length
+            ? mgG.galeri.map((g: { foto?: unknown; label?: string }, i: number) => ({
+                foto: mediaUrl(g?.foto) || staticContent.modelGuru.galeri[i]?.foto || '',
+                label: g?.label || '',
+              }))
+            : staticContent.modelGuru.galeri,
+        misi: {
+          judul: mgG?.misiJudul || staticContent.modelGuru.misi.judul,
+          body: paras(mgG?.misiBody, staticContent.modelGuru.misi.body),
+          image: mediaUrl(mgG?.misiImage) || staticContent.modelGuru.misi.image,
+        },
+        kompetensi: {
+          judul: mgG?.kompetensiJudul || staticContent.modelGuru.kompetensi.judul,
+          body: paras(mgG?.kompetensiBody, staticContent.modelGuru.kompetensi.body),
+          image: mediaUrl(mgG?.kompetensiImage) || staticContent.modelGuru.kompetensi.image,
+          cards: kartu(mgG?.kompetensiCards, staticContent.modelGuru.kompetensi.cards) as typeof staticContent.modelGuru.kompetensi.cards,
+        },
+        karakter: {
+          judul: mgG?.karakterJudul || staticContent.modelGuru.karakter.judul,
+          body: paras(mgG?.karakterBody, staticContent.modelGuru.karakter.body),
+          image: mediaUrl(mgG?.karakterImage) || staticContent.modelGuru.karakter.image,
+          cards: kartu(mgG?.karakterCards, staticContent.modelGuru.karakter.cards) as typeof staticContent.modelGuru.karakter.cards,
+        },
+        quote: {
+          teks: mgG?.quoteTeks || staticContent.modelGuru.quote.teks,
+          oleh: mgG?.quoteOleh || staticContent.modelGuru.quote.oleh,
+        },
       },
       lokasi,
       tema: temaG

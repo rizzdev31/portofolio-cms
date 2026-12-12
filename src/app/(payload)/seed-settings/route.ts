@@ -377,8 +377,105 @@ export async function GET() {
     artSeeded = 1
   }
 
+  // Analisis Artefak
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const aaNow = (await payload.findGlobal({ slug: 'analisis-artefak-page' }).catch(() => null)) as any
+  let aaSeeded = 0
+  if (!aaNow?.judul) {
+    const a = content.artefak
+    const fotoModel = []
+    for (const f of a.fotoModel) fotoModel.push({ image: await tryMedia(f, 'Foto model') })
+    await payload.updateGlobal({
+      slug: 'analisis-artefak-page',
+      data: {
+        judul: a.judul,
+        sekolah: a.sekolah,
+        badge: a.badge,
+        heroImage: await tryMedia(a.heroImage, 'Hero artefak'),
+        fotoModel,
+        kendalaIntro: a.kendala.intro,
+        kendalaItems: a.kendala.items.map((it) => ({ judul: it.judul, isi: it.isi })),
+        bannerNavy: a.bannerNavy,
+        teoriIntro: a.teoriPedagogik.intro,
+        teoriItems: a.teoriPedagogik.items.map((it) => ({ judul: it.judul, isi: it.isi })),
+        modelIntro: a.modelPembelajaran.intro,
+        modelItems: a.modelPembelajaran.items.map((it) => ({ judul: it.judul, isi: it.isi })),
+        faktorIntro: a.faktorKeberhasilan.intro,
+        faktorItems: a.faktorKeberhasilan.items.map((it) => ({ judul: it.judul, isi: it.isi })),
+        rencanaBody: a.rencanaPerubahan.body.map((teks) => ({ teks })),
+        rencanaImage: await tryMedia(a.rencanaPerubahan.image, 'Rencana perubahan'),
+      },
+    })
+    aaSeeded = 1
+  }
+
+  // Analisis Mendalam
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const amNow = (await payload.findGlobal({ slug: 'analisis-mendalam-page' }).catch(() => null)) as any
+  let amSeeded = 0
+  if (!amNow?.judul) {
+    const am = content.analisisMendalam
+    const siklus = []
+    for (const sk of am.siklus) {
+      siklus.push({
+        label: sk.label,
+        cover: await tryMedia(sk.cover, sk.label),
+        analisis: sk.analisis.map((an) => ({
+          judul: an.judul,
+          ikon: an.ikon,
+          isi: an.isi || '',
+          bagian: (an.bagian || []).map((b) => ({ label: b.label, teks: b.teks })),
+        })),
+      })
+    }
+    await payload.updateGlobal({
+      slug: 'analisis-mendalam-page',
+      data: {
+        judul: am.judul,
+        subjudul: am.subjudul,
+        mindmap: await tryMedia(am.mindmap, 'Mind map analisis'),
+        siklus,
+      },
+    })
+    amSeeded = 1
+  }
+
+  // Model Guru
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const mgNow = (await payload.findGlobal({ slug: 'model-guru-page' }).catch(() => null)) as any
+  let mgSeeded = 0
+  if (!mgNow?.judul) {
+    const m = content.modelGuru
+    const galeri = []
+    for (const g of m.galeri) galeri.push({ foto: await tryMedia(g.foto, g.label), label: g.label })
+    await payload.updateGlobal({
+      slug: 'model-guru-page',
+      data: {
+        judul: m.judul,
+        pertanyaan: m.pertanyaan,
+        badges: m.badges.map((teks) => ({ teks })),
+        fotoHero: await tryMedia(m.fotoHero, 'Foto hero guru'),
+        galeri,
+        misiJudul: m.misi.judul,
+        misiBody: m.misi.body.map((teks) => ({ teks })),
+        misiImage: await tryMedia(m.misi.image, 'Misi'),
+        kompetensiJudul: m.kompetensi.judul,
+        kompetensiBody: m.kompetensi.body.map((teks) => ({ teks })),
+        kompetensiImage: await tryMedia(m.kompetensi.image, 'Kompetensi'),
+        kompetensiCards: m.kompetensi.cards.map((c) => ({ judul: c.judul, isi: c.isi, ikon: c.ikon })),
+        karakterJudul: m.karakter.judul,
+        karakterBody: m.karakter.body.map((teks) => ({ teks })),
+        karakterImage: await tryMedia(m.karakter.image, 'Karakter'),
+        karakterCards: m.karakter.cards.map((c) => ({ judul: c.judul, isi: c.isi, ikon: c.ikon })),
+        quoteTeks: m.quote.teks,
+        quoteOleh: m.quote.oleh,
+      },
+    })
+    mgSeeded = 1
+  }
+
   return NextResponse.json({
     ok: true,
-    message: `Seeded. Profil:${profSeeded} Filosofi:${filoSeeded} Refleksi:${reflSeeded} Video:${vidSeeded} LampPenilaian:${lpSeeded} Dokumentasi:${dokSeeded} Artefak:${artSeeded}`,
+    message: `Seeded. Profil:${profSeeded} Filosofi:${filoSeeded} Refleksi:${reflSeeded} Video:${vidSeeded} LampPenilaian:${lpSeeded} Dokumentasi:${dokSeeded} Artefak:${artSeeded} AnalisisArtefak:${aaSeeded} AnalisisMendalam:${amSeeded} ModelGuru:${mgSeeded}`,
   })
 }
